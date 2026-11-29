@@ -2,6 +2,7 @@ package com.example.hospital_management_system.pharmacy.service.impl;
 
 import com.example.hospital_management_system.doctor.exceptions.NotFoundException;
 import com.example.hospital_management_system.pharmacy.dto.request.CreateDrugRequest;
+import com.example.hospital_management_system.pharmacy.dto.response.DrugResponse;
 import com.example.hospital_management_system.pharmacy.mapper.DrugMapper;
 import com.example.hospital_management_system.pharmacy.model.Drug;
 import com.example.hospital_management_system.pharmacy.model.Manufacturer;
@@ -23,6 +24,7 @@ public class DrugServiceImpl implements DrugService {
         this.manufacturerRepository = manufacturerRepository;
     }
 
+    @Override
     public void create(CreateDrugRequest request) throws NotFoundException {
         Manufacturer manufacturer = manufacturerRepository.findById(request.getManufacturerId()).orElseThrow(
                 ()->new NotFoundException("Manufacturer not found with ID")
@@ -33,6 +35,18 @@ public class DrugServiceImpl implements DrugService {
         drug.setManufacturer(manufacturer);
 
         drugRepository.save(drug);
+    }
+
+    @Override
+    public DrugResponse findById(Long id)throws NotFoundException{
+
+        Drug drug = drugRepository.findById(id).orElseThrow(
+                ()->new NotFoundException("Not found drug with given id")
+        );
+
+        return drugMapper.toResponse(drug);
+
+
     }
 
 }
