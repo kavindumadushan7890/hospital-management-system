@@ -2,6 +2,7 @@ package com.example.hospital_management_system.pharmacy.service.impl;
 
 import com.example.hospital_management_system.doctor.exceptions.NotFoundException;
 import com.example.hospital_management_system.pharmacy.dto.request.CreateInventoryRequest;
+import com.example.hospital_management_system.pharmacy.dto.response.InventoryResponse;
 import com.example.hospital_management_system.pharmacy.mapper.InventoryMapper;
 import com.example.hospital_management_system.pharmacy.model.Drug;
 import com.example.hospital_management_system.pharmacy.model.Inventory;
@@ -34,5 +35,15 @@ public class InventoryServiceImpl implements InventoryService {
         inventory.setDrug(drug);
 
         inventoryRepository.save(inventory);
+    }
+
+    @Override
+    public InventoryResponse findById(Long id) throws NotFoundException{
+
+        Inventory inventory = inventoryRepository.findById(id).orElseThrow(
+                ()->new NotFoundException("Not found Inventory with given id")
+        );
+
+        return inventoryMapper.toResponse(inventory);
     }
 }
