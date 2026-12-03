@@ -5,6 +5,8 @@ import com.example.hospital_management_system.patient.model.Patient;
 import jakarta.persistence.*;
 import jdk.jfr.Timestamp;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.annotation.CreatedDate;
 
@@ -13,7 +15,8 @@ import java.util.Date;
 import java.util.List;
 
 @Entity
-@Data
+@Getter
+@Setter
 public class Prescription {
 
     @Id

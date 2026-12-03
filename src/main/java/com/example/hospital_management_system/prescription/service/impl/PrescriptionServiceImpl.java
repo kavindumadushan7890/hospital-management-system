@@ -8,6 +8,7 @@ import com.example.hospital_management_system.pharmacy.exceptions.NotFoundExcept
 import com.example.hospital_management_system.pharmacy.model.Drug;
 import com.example.hospital_management_system.pharmacy.repository.DrugRepository;
 import com.example.hospital_management_system.prescription.dto.request.CreatePrescriptionRequest;
+import com.example.hospital_management_system.prescription.dto.response.PrescriptionResponse;
 import com.example.hospital_management_system.prescription.mapper.PrescriptionItemMapper;
 import com.example.hospital_management_system.prescription.mapper.PrescriptionMapper;
 import com.example.hospital_management_system.prescription.model.Prescription;
@@ -75,6 +76,16 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         prescription.setPrescriptionItems(itemList);
 
         prescriptionRepository.save(prescription);
+
+    }
+
+    @Override
+    public PrescriptionResponse findById(Long id)throws NotFoundException{
+        Prescription prescription = prescriptionRepository.findById(id).orElseThrow(
+                ()->new NotFoundException("Not found prescription with given id")
+        );
+
+        return prescriptionMapper.toResponse(prescription);
 
     }
 }

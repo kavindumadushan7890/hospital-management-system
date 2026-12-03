@@ -3,14 +3,13 @@ package com.example.hospital_management_system.pharmacy.model;
 import com.example.hospital_management_system.invoice.model.InvoiceItem;
 import com.example.hospital_management_system.prescription.model.PrescriptionItem;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
 @Entity
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Drug {

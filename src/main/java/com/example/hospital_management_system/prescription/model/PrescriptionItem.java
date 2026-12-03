@@ -4,9 +4,12 @@ import com.example.hospital_management_system.pharmacy.model.Drug;
 import com.example.hospital_management_system.pharmacy.model.UnitType;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
-@Data
+@Getter
+@Setter
 public class PrescriptionItem {
 
     @Id
