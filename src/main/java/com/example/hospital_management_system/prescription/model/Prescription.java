@@ -4,6 +4,8 @@ import com.example.hospital_management_system.doctor.model.Doctor;
 import com.example.hospital_management_system.patient.model.Patient;
 import jakarta.persistence.*;
 import jdk.jfr.Timestamp;
+import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
@@ -11,6 +13,7 @@ import java.util.Date;
 import java.util.List;
 
 @Entity
+@Data
 public class Prescription {
 
     @Id
@@ -23,7 +26,8 @@ public class Prescription {
     @Enumerated(EnumType.STRING)
     private PrescriptionStatus status;
 
-    @Timestamp
+    @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime prescriptionDate;
 
     @ManyToOne
@@ -35,7 +39,9 @@ public class Prescription {
     private Patient patient;
 
 
-    @OneToMany(mappedBy = "prescription")
+    @OneToMany(mappedBy = "prescription",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true)
     private List<PrescriptionItem>prescriptionItems;
 
 }

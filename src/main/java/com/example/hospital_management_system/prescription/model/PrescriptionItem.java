@@ -3,8 +3,10 @@ package com.example.hospital_management_system.prescription.model;
 import com.example.hospital_management_system.pharmacy.model.Drug;
 import com.example.hospital_management_system.pharmacy.model.UnitType;
 import jakarta.persistence.*;
+import lombok.Data;
 
 @Entity
+@Data
 public class PrescriptionItem {
 
     @Id
