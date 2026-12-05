@@ -2,11 +2,14 @@ package com.example.hospital_management_system.pharmacy.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Entity
-@Data
+@Setter
+@Getter
 public class Inventory {
 
     @Id

@@ -2,14 +2,17 @@ package com.example.hospital_management_system.invoice.model;
 
 import com.example.hospital_management_system.pharmacy.model.Drug;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
+@Setter
+@Getter
 public class InvoiceItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private double unitPrice;
     private Integer quantity;
     private Double totalPrice;

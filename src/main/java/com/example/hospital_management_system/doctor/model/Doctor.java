@@ -4,16 +4,14 @@ import com.example.hospital_management_system.patient.model.Appointment;
 import com.example.hospital_management_system.patient.model.AppointmentSlot;
 import com.example.hospital_management_system.prescription.model.Prescription;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 import java.util.Set;
 
 @Entity
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor

@@ -17,6 +17,7 @@ public class Invoice {
     private Long id;
 
     private String invoiceNumber;
+    private double serviceCharge;
     private Double subtotalAmount;
     private Double discountAmount;
     private Double totalAmount;
